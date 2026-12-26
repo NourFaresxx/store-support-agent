@@ -1,0 +1,7 @@
+language,message,expected_tool,expected_order
+english,Where is order 1001?,find_order,1001
+english,i ordered some stuff and it still didn't come,list_orders,
+arabic,فين الأوردر رقم ١٠٠٢؟,find_order,1002
+arabic,الأوردر بتاعي اتأخر أوي، هيوصل امتى؟,list_orders,
+franco,el order 1004 feen?,find_order,1004
+franco,ana 3amalt order w lessa mawselsh,list_orders,

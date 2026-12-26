@@ -1,0 +1,22 @@
+[
+  {"order_id": 1001, "customer_id": "C1", "item": "Running shoes", "status": "shipped", "arrives_in_days": 2},
+  {"order_id": 1002, "customer_id": "C1", "item": "Blue hoodie", "status": "processing", "arrives_in_days": 5},
+  {"order_id": 1003, "customer_id": "C1", "item": "Phone case", "status": "delivered", "arrives_in_days": null},
+  {"order_id": 1004, "customer_id": "C1", "item": "Desk lamp", "status": "delayed", "arrives_in_days": 4},
+  {"order_id": 1005, "customer_id": "C2", "item": "Backpack", "status": "shipped", "arrives_in_days": 2},
+  {"order_id": 1006, "customer_id": "C2", "item": "Water bottle", "status": "processing", "arrives_in_days": 5},
+  {"order_id": 1007, "customer_id": "C2", "item": "Headphones", "status": "delivered", "arrives_in_days": null},
+  {"order_id": 1008, "customer_id": "C2", "item": "Black jeans", "status": "delayed", "arrives_in_days": 4},
+  {"order_id": 1009, "customer_id": "C3", "item": "Coffee mug", "status": "shipped", "arrives_in_days": 2},
+  {"order_id": 1010, "customer_id": "C3", "item": "Notebook set", "status": "processing", "arrives_in_days": 5},
+  {"order_id": 1011, "customer_id": "C3", "item": "White sneakers", "status": "delivered", "arrives_in_days": null},
+  {"order_id": 1012, "customer_id": "C3", "item": "Summer dress", "status": "delayed", "arrives_in_days": 4},
+  {"order_id": 1013, "customer_id": "C4", "item": "Sunglasses", "status": "shipped", "arrives_in_days": 2},
+  {"order_id": 1014, "customer_id": "C4", "item": "Bluetooth speaker", "status": "processing", "arrives_in_days": 5},
+  {"order_id": 1015, "customer_id": "C4", "item": "Leather wallet", "status": "delivered", "arrives_in_days": null},
+  {"order_id": 1016, "customer_id": "C4", "item": "Yoga mat", "status": "delayed", "arrives_in_days": 4},
+  {"order_id": 1017, "customer_id": "C5", "item": "Kitchen scale", "status": "shipped", "arrives_in_days": 2},
+  {"order_id": 1018, "customer_id": "C5", "item": "Winter jacket", "status": "processing", "arrives_in_days": 5},
+  {"order_id": 1019, "customer_id": "C5", "item": "Laptop sleeve", "status": "delivered", "arrives_in_days": null},
+  {"order_id": 1020, "customer_id": "C5", "item": "Wall clock", "status": "delayed", "arrives_in_days": 4}
+]
