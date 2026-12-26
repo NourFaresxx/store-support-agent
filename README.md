@@ -23,12 +23,12 @@ On Mac or Linux, use `python3 -m venv .venv`, `.venv/bin/python` and `cp`.
 | --- | --- |
 | Check the code (free, no AI) | `.venv\Scripts\python -m pytest` |
 | Chat with the agent | `.venv\Scripts\python agent.py` |
-| Score it on all three languages (about 3 minutes) | `.venv\Scripts\python evaluate.py` |
+| Score it on all three languages (about 7 minutes) | `.venv\Scripts\python evaluate.py` |
 
 ## Files
 
 - `agent.py`: the instructions, the two order lookups and the chat
-- `orders.json`: 20 fake orders for 5 customers
-- `messages.csv`: test messages. Add your own here
+- `orders.json`: 21 fake orders. Customers C1 to C5 have four each, C6 has one and C7 has none
+- `messages.csv`: test messages. Add your own here. Leave `customer` blank for C1
 - `evaluate.py`: sends the test messages and scores the replies
 - `test_agent.py`: offline checks, including that customers can't see each other's orders

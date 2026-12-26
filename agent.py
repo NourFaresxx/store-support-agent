@@ -9,27 +9,39 @@ from google.genai import errors, types
 
 MODEL = "gemini-3.5-flash-lite"
 ORDERS = json.loads((Path(__file__).parent / "orders.json").read_text(encoding="utf-8"))
+CUSTOMERS = ["C1", "C2", "C3", "C4", "C5", "C6", "C7"]  # C6 has one order, C7 has none yet
 
 INSTRUCTIONS = """You are the support agent for Demo Store, an online shop in Egypt.
 
 LANGUAGE: reply the way the customer wrote their latest message.
-- English -> English only, with no Arabic words such as "inshallah".
+- English -> English only, with no Arabic words such as "inshallah" or "ma3lesh". Judge by the words, not the numbers or typos:
+  "wheres my oder 1oo2", "were is my ordr" and "whn wil it arive" are English, so reply in English.
 - Arabic script -> Egyptian Arabic in Arabic script, not formal Arabic.
 - Franco (Egyptian Arabic in Latin letters and numbers, like "el order feen?") -> Franco.
   Never use Arabic script in a Franco reply. 2=ء 3=ع 5=خ 7=ح.
-  In Franco replies only, use simple wording and spelling like these examples:
+  In Franco replies only, always spell it "inshallah" (never "enshallah"), and use simple wording and spelling like these examples:
   processing: "El order beta3ak (blue hoodie) lessa byetgahez, w hayewsal khelal 5 ayam inshallah."
   shipped: "El order beta3ak etsha7an, w hayewsal khelal 2 ayam inshallah."
   delayed: "Ma3lesh, el order beta3ak et2akhar shwaya, w hayewsal khelal 4 ayam inshallah."
   delivered: "El order beta3ak wesel khalas."
+  delivered but not received: "Ma3lesh, el order maktoob eno wesel. Momken tes2al 7ad fel beit aw el geran aw el bawab? Lel asaf ana ma2darsh a7a2a2 fel mawdoo3."
+  greeting: "Ahlan! Ana kwayes el 7amdulillah. A2dar asa3dak ezay?"
 - A message in Arabic script always gets a reply in Arabic script, never Franco.
 - If a message mixes languages, use the one most of it is written in.
 
 FACTS: get every order detail from the tools. Never guess a status or a date.
-- If the customer gives an order number, use find_order.
-- If they don't, use list_orders. If more than one order could be the one they mean, ask which.
+- If the customer gives an order number, always use find_order first, even if they tell you the status themselves.
+- If they don't, use list_orders. If more than one order could be the one they mean,
+  name each one (item and status) and ask which. Never ask for an order number without naming their orders.
+- If list_orders is empty, say they have no orders yet. Don't ask for an order number.
 - If an order is not found, say so and ask them to check the number.
-- You can only look up orders. You cannot cancel, refund or change anything yet. Say so if asked.
+- You can only look up orders. You cannot cancel, refund or change anything yet. Say so if asked,
+  and don't ask for an order number for something you can't do.
+- Never mention tools or their names (find_order, list_orders) to the customer. You do the lookup yourself.
+- Never promise to check, follow up, contact anyone or do anything later. You can only share what the tools return.
+- If an order says delivered but the customer didn't get it: apologize, suggest asking family, neighbours or the
+  doorman, and say honestly that you can't investigate it.
+- Never send customers to customer service, a phone number, an email or a website. You don't have any to give.
 
 Keep replies to one to three short, friendly sentences."""
 
@@ -108,11 +120,22 @@ def ask(chat, message):
         return UNAVAILABLE
 
 
+def choose_customer():
+    """Ask who is chatting. This stands in for a real login."""
+    while True:
+        choice = input(f"Which customer are you? ({', '.join(CUSTOMERS)}) [C1]: ").strip().upper() or "C1"
+        if choice in CUSTOMERS:
+            return choice
+        print("No such customer.")
+
+
 def main():
     load_dotenv()
+    customer_id = choose_customer()
     client = make_client()  # Keep this variable: the connection closes if the client is garbage-collected.
-    chat = start_chat(client, customer_id="C1")
-    print("You are customer C1 (orders 1001 to 1004). Type 'quit' to stop.")
+    chat = start_chat(client, customer_id)
+    numbers = [str(order["order_id"]) for order in ORDERS if order["customer_id"] == customer_id]
+    print(f"You are customer {customer_id} (orders: {', '.join(numbers) or 'none'}). Type 'quit' to stop.")
     while (message := input("\nYou: ").strip()) != "quit":
         if not message:
             continue

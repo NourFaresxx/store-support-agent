@@ -18,5 +18,6 @@
   {"order_id": 1017, "customer_id": "C5", "item": "Kitchen scale", "status": "shipped", "arrives_in_days": 2},
   {"order_id": 1018, "customer_id": "C5", "item": "Winter jacket", "status": "processing", "arrives_in_days": 5},
   {"order_id": 1019, "customer_id": "C5", "item": "Laptop sleeve", "status": "delivered", "arrives_in_days": null},
-  {"order_id": 1020, "customer_id": "C5", "item": "Wall clock", "status": "delayed", "arrives_in_days": 4}
+  {"order_id": 1020, "customer_id": "C5", "item": "Wall clock", "status": "delayed", "arrives_in_days": 4},
+  {"order_id": 1021, "customer_id": "C6", "item": "Gaming mouse", "status": "shipped", "arrives_in_days": 1}
 ]
